@@ -1,6 +1,16 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" }
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/go/:tag",
+      "destination": "/?s=:tag",
+      "permanent": false
+    }
   ]
 }

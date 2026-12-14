@@ -2410,10 +2410,18 @@
     // Визиты лендинга (2026-11-02): одна строка public.landing_events (event=visit) за сессию вкладки.
     // Метка ct — из ?s= / ?utm_source= (читается из URL сам: campaign-links стоит ниже по файлу и ещё не отработал). Без IP и cookies.
     // Считать: select coalesce(ct,'(без метки)') ct, count(*) from landing_events where event='visit' group by 1;
+    // 2026-12-14: browser — класс браузера по user-agent (bot / встроенный браузер instagram, facebook, telegram… / safari, chrome…),
+    // tz — часовой пояс браузера (грубо страна). Свои заходы не пишутся: один раз открыть www.ora-app.io/?me=1 (?me=0 — снять).
     (function () {
       try {
         if (navigator.webdriver) return;
         if (document.prerendering) return;
+        try {
+          var me = new URLSearchParams(location.search).get('me');
+          if (me === '1') localStorage.setItem('ora_me', '1');
+          if (me === '0') localStorage.removeItem('ora_me');
+          if (localStorage.getItem('ora_me') === '1') return;
+        } catch (e) {}
         var done = false;
         try { done = sessionStorage.getItem('ora_visit') === '1'; } catch (e) {}
         if (done) return;
@@ -2427,13 +2435,31 @@
         var ref = '';
         try { ref = new URL(document.referrer).hostname.replace(/^www\./, '').slice(0, 40); } catch (e) {}
         if (ref === location.hostname.replace(/^www\./, '')) ref = '';
+        var ua = navigator.userAgent || '';
+        var browser =
+          /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|telegrambot|whatsapp\/|curl|wget|python|node-fetch|vercel/i.test(ua) ? 'bot' :
+          /Instagram/i.test(ua) ? 'instagram' :
+          /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'facebook' :
+          /Barcelona|Threads/i.test(ua) ? 'threads' :
+          /Telegram/i.test(ua) ? 'telegram' :
+          /LinkedInApp/i.test(ua) ? 'linkedin' :
+          /VKClient|vkontakte/i.test(ua) ? 'vk' :
+          /WhatsApp/i.test(ua) ? 'whatsapp' :
+          /SamsungBrowser/i.test(ua) ? 'samsung' :
+          /Edg\//i.test(ua) ? 'edge' :
+          /Firefox|FxiOS/i.test(ua) ? 'firefox' :
+          /Chrome|CriOS/i.test(ua) ? 'chrome' :
+          /Safari/i.test(ua) ? 'safari' : 'other';
+        var tz = '';
+        try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').replace(/[^A-Za-z0-9_\/+-]/g, '').slice(0, 40); } catch (e) {}
         fetch('https://nguokzrehrfnjagfmgyy.supabase.co/rest/v1/landing_events', {
           method: 'POST', keepalive: true,
           headers: { 'apikey': 'sb_publishable_f5uR06TS3g0GDhdkthrw3A_nGiSiarw', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
           body: JSON.stringify({
             event: 'visit', ct: ct || null, ref: ref || null,
             lang: document.documentElement.lang === 'en' ? 'en' : 'ru',
-            device: window.innerWidth <= 720 ? 'mobile' : 'desktop'
+            device: window.innerWidth <= 720 ? 'mobile' : 'desktop',
+            browser: browser, tz: tz || null
           })
         }).catch(function () {});
       } catch (e) {}
