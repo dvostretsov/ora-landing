@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<!-- СГЕНЕРИРОВАНО tools/build_persona_pages.py из tools/persona_content.py — правьте там, не здесь. -->
+<script>(function(){var l=null;try{var p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='ru')l=p;
+if(!l){try{l=localStorage.getItem('ora_lang')}catch(e){}}
+if(l!=='en'&&l!=='ru'){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+l=ls.some(function(x){return /^(ru|uk|be|kk)\b/i.test(x)})?'ru':'en'}}catch(e){l='ru'}
+window.ORA_LANG=l;document.documentElement.lang=l;})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, follow" />
+<title>ORA — следующий уровень в работе и бизнесе</title>
+<meta name="description" content="AI-спутник на русском: помогает сформулировать следующий уровень и каждый день делать к нему один шаг. 7 дней бесплатно." />
+<meta property="og:title" content="ORA — следующий уровень в работе и бизнесе" />
+<meta property="og:description" content="AI-спутник на русском: помогает сформулировать следующий уровень и каждый день делать к нему один шаг. 7 дней бесплатно." />
+<meta property="og:url" content="https://www.ora-app.io/a" />
+<meta name="apple-itunes-app" content="app-id=6782858604" />
+<link rel="canonical" href="https://www.ora-app.io/a" />
+<link rel="icon" type="image/png" href="/ora-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg-base:#0B1520;--bg-canvas:#0F1E2E;--bg-card:#162538;--bg-elevated:#1E3048;--bg-input:#131F2D;
+--gold-300:#EAC885;--gold-400:#D9AE6A;--gold-500:#C8994E;--text-primary:#F0EDE8;--text-secondary:#8FA3B8;--text-muted:#566A7A;
+--border-subtle:rgba(255,255,255,.06);--border-default:rgba(255,255,255,.10);--border-active:rgba(200,153,78,.40);
+--font:'Inter','SF Pro Display','Segoe UI',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="ru"]{display:none!important}
+html.lang-pending body{visibility:hidden}
+body{font-family:var(--font);background:var(--bg-canvas);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px}
+a{color:var(--gold-300)}
+.container{max-width:720px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(15,30,46,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav__logo{display:flex;align-items:center;gap:10px;color:var(--text-primary)}
+.nav__logo img{width:32px;height:32px;border-radius:8px}
+.nav__wordmark{height:22px;width:calc(22px*1140/649);fill:currentColor}
+.lang-switch{display:flex;border:1px solid var(--border-default);border-radius:999px;overflow:hidden}
+.lang-switch button{background:none;border:0;color:var(--text-secondary);font:500 13px var(--font);padding:6px 12px;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:rgba(200,153,78,.15);color:var(--gold-300)}
+.hero{padding:56px 0 40px;text-align:center;background:radial-gradient(ellipse at top,rgba(200,153,78,.10) 0%,transparent 60%)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300);background:rgba(200,153,78,.10);border:1px solid rgba(200,153,78,.25);border-radius:999px;padding:5px 14px;margin-bottom:20px}
+h1{font-size:clamp(30px,6vw,44px);font-weight:300;line-height:1.18;letter-spacing:-.02em;margin-bottom:18px}
+.sub{color:var(--text-secondary);font-size:18px;max-width:600px;margin:0 auto 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:14px;font:600 17px var(--font);text-decoration:none;cursor:pointer;border:0;
+background:linear-gradient(180deg,#EAC885 0%,#C8994E 100%);color:#0F1E2E;box-shadow:0 0 0 1px rgba(234,200,133,.5),0 8px 28px rgba(200,153,78,.28);transition:transform .1s ease-out,filter .1s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn:disabled{opacity:.6;cursor:default}
+.under{margin-top:10px;font-size:14px;color:var(--text-muted)}
+section{padding:36px 0}
+h2{font-size:clamp(22px,4vw,28px);font-weight:400;letter-spacing:-.01em;margin-bottom:20px}
+.cards{list-style:none;display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:16px;padding:18px 18px}
+.card strong{font-weight:600;color:var(--text-primary)}
+.card div{color:var(--text-secondary)}
+.card__num{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--border-active);color:var(--gold-300);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.card__dot{flex:none;width:8px;height:8px;margin-top:10px;border-radius:50%;background:var(--gold-500)}
+.lead{color:var(--text-secondary)}
+.trust{border-left:2px solid var(--gold-500);padding:4px 0 4px 16px;color:var(--text-secondary);font-style:italic}
+.chat{background:var(--bg-base);border:1px solid var(--border-subtle);border-radius:20px;padding:18px 14px;display:grid;gap:12px}
+.chat__label{font-size:13px;color:var(--text-muted);margin-bottom:12px}
+.msg{display:flex;gap:8px;align-items:flex-end}
+.msg--user{justify-content:flex-end}
+.msg__avatar{width:28px;height:28px;border-radius:8px;flex:none}
+.msg__bubble{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+.msg--ora .msg__bubble{background:var(--bg-elevated);border-bottom-left-radius:4px}
+.msg--user .msg__bubble{background:rgba(200,153,78,.16);border:1px solid rgba(200,153,78,.22);border-bottom-right-radius:4px}
+.msg__who{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-300);margin-bottom:2px}
+.msg--user .msg__who{color:var(--text-muted)}
+.note{font-size:14px;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border-default);border-radius:12px;padding:14px 16px}
+.price{background:var(--bg-card);border:1px solid var(--border-active);border-radius:20px;padding:28px 22px;text-align:center;
+background-image:radial-gradient(ellipse at top,rgba(200,153,78,.10) 0%,transparent 60%)}
+.price h2{margin-bottom:12px}
+.price p{color:var(--text-secondary);margin-bottom:10px}
+.price .btn{margin-top:10px}
+.price .under{margin-top:14px}
+.form{margin-top:8px;display:grid;gap:14px;text-align:left;max-width:460px;margin-left:auto;margin-right:auto}
+.form input[type=email]{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--border-default);background:var(--bg-input);color:var(--text-primary);font:400 16px var(--font)}
+.form input[type=email]:focus{outline:none;border-color:var(--border-active)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-secondary);line-height:1.5;cursor:pointer}
+.consent input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#C8994E}
+.form .btn{width:100%}
+.form__msg{display:none;font-size:15px;padding:12px 14px;border-radius:12px}
+.form__ok{background:rgba(120,190,140,.12);border:1px solid rgba(120,190,140,.35);color:#cfe9d6}
+.form__err{background:rgba(220,110,110,.10);border:1px solid rgba(220,110,110,.35);color:#f0c9c9}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.disclaimer{font-size:13px;color:var(--text-muted);line-height:1.6}
+footer{border-top:1px solid var(--border-subtle);padding:24px 0 40px;font-size:13px;color:var(--text-muted)}
+footer .container{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+footer a{color:var(--text-secondary);text-decoration:none}
+footer a:hover{color:var(--gold-300)}
+@media (max-width:560px){body{font-size:16px}.hero{padding:40px 0 28px}.btn{width:100%;padding:0 16px;font-size:16px}.sub{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ora-artha-wordmark" viewBox="7 0 1140 649">
+      <path d="M30.165541998860807 186.67831253628668Q30.165541998860807 132.81874337315637 53.29169059894432 90.20170563728139Q76.41783919902784 47.58466790140642 116.57093237279922 23.79233395070321Q156.7240255465706 0.0 206.02592475993546 0.0Q255.83609097549996 0.0 295.98918414927135 23.79233395070321Q336.1422773230427 47.58466790140642 359.0142924220264 90.20170563728139Q381.8863075210101 132.81874337315637 381.8863075210101 186.67831253628668Q381.8863075210101 240.53788169941703 359.0142924220264 283.15491943529196Q336.1422773230427 325.77195717116695 295.98918414927135 349.56429112187016Q255.83609097549996 373.35662507257337 206.02592475993546 373.35662507257337Q156.7240255465706 373.35662507257337 116.57093237279922 349.56429112187016Q76.41783919902784 325.77195717116695 53.29169059894432 283.15491943529196Q30.165541998860807 240.53788169941703 30.165541998860807 186.67831253628668ZM345.2910833626362 186.67831253628668Q345.2910833626362 140.13946151183427 326.99347128344925 105.1045961338757Q308.69585920426226 70.06973075591713 277.1833050678847 51.24502697074536Q245.6707509315072 32.42032318557358 206.02592475993546 32.42032318557358Q166.38109858836373 32.42032318557358 134.86854445198617 51.24502697074536Q103.35599031560864 70.06973075591713 85.05837823642167 105.1045961338757Q66.76076615723473 140.13946151183427 66.76076615723473 186.67831253628668Q66.76076615723473 233.21716356073912 85.05837823642167 268.5134831579362Q103.35599031560864 303.80980275513326 134.86854445198617 322.634506540305Q166.38109858836373 341.45921032547676 206.02592475993546 341.45921032547676Q245.6707509315072 341.45921032547676 277.1833050678847 322.634506540305Q308.69585920426226 303.80980275513326 326.99347128344925 268.5134831579362Q345.2910833626362 233.21716356073912 345.2910833626362 186.67831253628668Z"/>
+      <path d="M690.5654336552411 369.6962660032344 600.1022737987213 217.0070019679523H532.6470852351891V369.6962660032344H496.04349454179953V4.18326750781597H605.8542666219682Q667.0345539237765 4.18326750781597 698.6705144516345 33.466140062527586Q730.3064749794926 62.7490126172392 730.3064749794926 110.33368051864562Q730.3064749794926 150.07472184289713 707.5599579057434 178.0503233014163Q684.8134408319942 206.02592475993546 640.3662235614497 214.39245977556735L734.4897424873086 369.6962660032344ZM532.6470852351891 187.2012209747637H606.3771750604452Q649.2556670155586 187.2012209747637 670.9563672123538 166.28488343568392Q692.6570674091491 145.3685458966042 692.6570674091491 110.33368051864562Q692.6570674091491 74.2529982637331 671.7407298700693 54.643931820845836Q650.8243923309897 35.03486537795857 605.8542666219682 35.03486537795857H532.6470852351891Z"/>
+      <path d="M1067.0595093586765 282.8934652160535H900.7746259229925L868.8772111758959 369.6962660032344H830.1819867285984L963.5236385402318 8.889443454108914H1004.8334051799143L1137.6521485530707 369.6962660032344H1098.9569241057732ZM1056.0784321506596 252.56477578438788 983.9170676408346 54.905386040084295 911.7557031310095 252.56477578438788Z"/>
+      <path d="M111.1895858444002 610.4372093193704H38.28589863095842L24.30122907114726 648.4938510722991H7.336220096950116L65.79672399452136 490.3066052318122H83.90801735886696L142.1392643784085 648.4938510722991H125.17425540421137ZM106.37519140577669 597.1403103936483 74.73774223767931 510.48121049842507 43.10029306958193 597.1403103936483Z"/>
+      <path d="M364.5949597129263 648.4938510722991 324.93351981378976 581.5508426876293H295.35938254795957V648.4938510722991H279.3114010858812V488.243293329545H327.45534547211633Q354.2784002015902 488.243293329545 368.14844132238653 501.08167849920767Q382.01848244318285 513.9200636688704 382.01848244318285 534.7824395695723Q382.01848244318285 552.2059622998288 372.04580824889126 564.4712052744173Q362.0731340545997 576.7364482490058 342.58629942207597 580.4045582974809L383.85253746742035 648.4938510722991ZM295.35938254795957 568.4832006399369H327.684602350146Q346.4836663485807 568.4832006399369 355.9978267868129 559.3129255187492Q365.51198722504506 550.1426503975616 365.51198722504506 534.7824395695723Q365.51198722504506 518.9637149855237 356.3417121038574 510.36658205941023Q347.1714369826698 501.7694491332968 327.45534547211633 501.7694491332968H295.35938254795957Z"/>
+      <path d="M619.1466179716008 488.243293329545V501.5401922552671H574.6707836338408V648.4938510722991H558.6228021717624V501.5401922552671H513.9177109559726V488.243293329545Z"/>
+      <path d="M875.0738174984535 488.243293329545V648.4938510722991H859.0258360363752V573.5268519565901H772.1374792631223V648.4938510722991H756.0894978010439V488.243293329545H772.1374792631223V560.229953030868H859.0258360363752V488.243293329545Z"/>
+      <path d="M1116.0993199533764 610.4372093193704H1043.1956327399346L1029.2109631801234 648.4938510722991H1012.2459542059262L1070.7064581034974 490.3066052318122H1088.817751467843L1147.0489984873846 648.4938510722991H1130.0839895131874ZM1111.2849255147528 597.1403103936483 1079.6474763466554 510.48121049842507 1048.010027178558 597.1403103936483Z"/>
+    </symbol></svg>
+<nav class="nav"><div class="container nav__inner">
+  <span class="nav__logo"><img src="/ora-icon.png" alt="ORA" width="32" height="32" /><svg class="nav__wordmark" role="img" aria-label="ORA ARTHA"><use href="#ora-artha-wordmark"/></svg></span>
+  <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="hero"><div class="container">
+  <div class="eyebrow" data-l="ru">Для предпринимателей и специалистов</div><div class="eyebrow" data-l="en">For founders and professionals</div>
+  <h1 data-l="ru">Сформулируй свой следующий уровень — и дойди до него по шагам</h1><h1 data-l="en">Define your next level — and get there step by step</h1>
+  <p class="sub" data-l="ru">ORA — AI-спутник на русском. Помогает понять, что держит тебя на нынешнем уровне, и каждый день предлагает один конкретный шаг. Помнит твой контекст — не нужно объяснять всё заново.</p><p class="sub" data-l="en">ORA is an AI companion that helps you see what keeps you where you are and gives you one concrete step each day. It remembers your context, so you never start from scratch.</p>
+  <div data-l="ru"><a class="btn" data-appstore href="https://apps.apple.com/app/id6782858604"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.79 1.01.08 2.05-.52 2.68-1.27z"/></svg>Попробовать 7 дней бесплатно</a><p class="under">затем 14,99 € в месяц, iPhone</p></div><div data-l="en"><a class="btn" href="#waitlist">Get early access</a><p class="under">ORA speaks Russian for now — join the waitlist for English</p></div>
+</div></header>
+
+<section><div class="container">
+  <h2><span data-l="ru">Узнаёшь себя?</span><span data-l="en">Sound familiar?</span></h2>
+  <div data-l="ru" class=""><ol class="cards"><li class="card"><span class="card__num">1</span><div><strong>«Начну, когда буду готов».</strong> Идея понятна, но запуск откладывается месяцами. Каждый день находится причина подождать.</div></li>
+<li class="card"><span class="card__num">2</span><div><strong>Всё на себе.</strong> Решения не с кем обсудить: близким не до того, команде не хочется показывать сомнения.</div></li>
+<li class="card"><span class="card__num">3</span><div><strong>«Кажется, я не дотягиваю».</strong> Результаты есть, а ощущение, что тебя вот-вот «раскроют», не уходит. Своя первая глава рядом с чужой двадцатой.</div></li></ol></div><div data-l="en" class=""><ol class="cards"><li class="card"><span class="card__num">1</span><div><strong>“I&#x27;ll start when I&#x27;m ready.”</strong> You know what to do, but the launch keeps slipping. Every day there&#x27;s a reason to wait.</div></li>
+<li class="card"><span class="card__num">2</span><div><strong>Everything is on you.</strong> No one to think decisions through with: family is busy, and you&#x27;d rather not show doubts to your team.</div></li>
+<li class="card"><span class="card__num">3</span><div><strong>“I&#x27;m not good enough.”</strong> The results are there, yet the feeling that you&#x27;ll be found out stays. Your chapter one next to someone else&#x27;s chapter twenty.</div></li></ol></div>
+</div></section>
+
+<section><div class="container">
+  <h2><span data-l="ru">Как помогает ORA</span><span data-l="en">How ORA helps</span></h2>
+  <div data-l="ru" class=""><ul class="cards"><li class="card"><span class="card__dot" aria-hidden="true"></span><div><strong>Следующий уровень — твоими словами.</strong> ORA в диалоге помогает сформулировать, куда ты хочешь прийти, без шаблонов и чужих витрин.</div></li>
+<li class="card"><span class="card__dot" aria-hidden="true"></span><div><strong>Что стоит за откладыванием.</strong> ORA замечает повторяющийся сценарий и предлагает одно действие на сегодня, а не план на год.</div></li>
+<li class="card"><span class="card__dot" aria-hidden="true"></span><div><strong>Помнит контекст.</strong> Прошлые разговоры, решения и сомнения сохраняются: можно продолжить с того места, где остановились.</div></li></ul></div><div data-l="en" class=""><ul class="cards"><li class="card"><span class="card__dot" aria-hidden="true"></span><div><strong>Your next level, in your words.</strong> ORA helps you put into words where you want to go — no templates, no comparing with others&#x27; highlight reels.</div></li>
+<li class="card"><span class="card__dot" aria-hidden="true"></span><div><strong>What&#x27;s behind the delay.</strong> ORA notices the pattern and suggests one action for today, not a plan for the year.</div></li>
+<li class="card"><span class="card__dot" aria-hidden="true"></span><div><strong>It remembers.</strong> Past conversations, decisions and doubts stay with ORA, so you pick up where you left off.</div></li></ul></div>
+</div></section>
+
+<section><div class="container"><h2><span data-l="ru">Почему не как обычно</span><span data-l="en">Why not the usual way</span></h2><p class="lead" data-l="ru">Книги и курсы дают знания, но не меняют привычные действия. Коуч доступен раз в неделю. ORA — каждый день, 10–15 минут, в любое время.</p><p class="lead" data-l="en">Books and courses give knowledge but rarely change habits. A coach is there once a week. ORA is there every day, 10–15 minutes, whenever you need it.</p></div></section>
+
+<section><div class="container">
+  <h2><span data-l="ru">Пример диалога</span><span data-l="en">Example conversation</span></h2>
+  <p class="chat__label" data-l="ru">Пример — так ORA может вести разговор. Это не реальная переписка.</p><p class="chat__label" data-l="en">An example of how ORA can guide a conversation. Not a real chat.</p>
+  <div class="chat" data-l="ru"><div class="msg msg--user"><div class="msg__bubble"><span class="msg__who">Ты</span>Полгода собираюсь поднять цены. Клиенты есть, но каждый раз думаю: а вдруг уйдут.</div></div>
+<div class="msg msg--ora"><img src="/ora-icon.png" alt="" class="msg__avatar" width="28" height="28" /><div class="msg__bubble"><span class="msg__who">ORA</span>Что происходит в момент, когда ты уже готов назвать новую цену?</div></div>
+<div class="msg msg--user"><div class="msg__bubble"><span class="msg__who">Ты</span>Представляю, как клиент молча закрывает переписку. И пишу старую цифру.</div></div>
+<div class="msg msg--ora"><img src="/ora-icon.png" alt="" class="msg__avatar" width="28" height="28" /><div class="msg__bubble"><span class="msg__who">ORA</span>Похоже, решение принимает не расчёт, а эта картинка. Давай проверим её на одном человеке: кому из нынешних клиентов ты мог бы назвать новую цену на этой неделе?</div></div></div>
+  <div class="chat" data-l="en"><div class="msg msg--user"><div class="msg__bubble"><span class="msg__who">You</span>I&#x27;ve been meaning to raise my prices for six months. I have clients, but every time I think: what if they leave?</div></div>
+<div class="msg msg--ora"><img src="/ora-icon.png" alt="" class="msg__avatar" width="28" height="28" /><div class="msg__bubble"><span class="msg__who">ORA</span>What happens at the moment you&#x27;re about to name the new price?</div></div>
+<div class="msg msg--user"><div class="msg__bubble"><span class="msg__who">You</span>I picture the client quietly closing the chat. So I type the old number.</div></div>
+<div class="msg msg--ora"><img src="/ora-icon.png" alt="" class="msg__avatar" width="28" height="28" /><div class="msg__bubble"><span class="msg__who">ORA</span>It sounds like that picture makes the decision, not the numbers. Let&#x27;s test it with one person: which current client could you quote the new price to this week?</div></div></div>
+</div></section>
+
+
+
+<section id="price"><div class="container">
+  <div class="price" data-l="ru">
+    <h2>Попробуй неделю бесплатно</h2>
+    <p>7 дней бесплатно, затем 14,99 € в месяц или 129 € в год. Отменить можно в любой момент в настройках подписок Apple ID. Оплата — через App Store, картой, привязанной к твоему Apple ID.</p>
+    <p>Сейчас ORA доступна на iPhone. Версия для Android — в закрытом тесте.</p>
+    <a class="btn" data-appstore href="https://apps.apple.com/app/id6782858604"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.79 1.01.08 2.05-.52 2.68-1.27z"/></svg>Скачать в App Store</a>
+    <p class="under">Premium с живым консультантом, целями и PDF-отчётом — по заявке из приложения.</p>
+  </div>
+  <div class="price" data-l="en">
+    <h2>Planned price</h2>
+    <p>7 days free, then €14.99 a month or €129 a year.</p>
+    <p>ORA speaks Russian only for now. The English version is in the works.</p>
+    <a class="btn" href="#waitlist">Get early access</a>
+  </div>
+</div></section>
+<section id="waitlist" data-l="en" style="scroll-margin-top:72px"><div class="container">
+  <div class="price">
+    <h2>Be the first to try ORA in English</h2>
+    <p>Leave your email and we&#x27;ll write when the English version is ready. Early access comes first to people on the list.</p>
+    <form class="form" id="waitlistForm">
+      <label class="hp" aria-hidden="true">Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+      <input type="email" id="waitlistEmail" name="email" required autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" />
+      <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that ORA ARTHA may email me about the English version of ORA. I can unsubscribe at any time. See the <a href="/privacy?lang=en#waitlist-en" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+      <button class="btn" id="waitlistBtn" type="submit">Join the waitlist</button>
+      <p class="under" style="text-align:center;margin-top:0">No newsletter. Only news about the English version.</p>
+    </form>
+    <p class="form__msg form__ok" id="waitlistOk" tabindex="-1" role="status">You&#x27;re on the list. We&#x27;ll email you when ORA speaks English.</p>
+    <p class="form__msg form__err" id="waitlistErr" role="alert">Something went wrong. Please try again or write to hello@ora-app.io.</p>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <p class="disclaimer" data-l="ru">ORA — AI-спутник для саморазвития и поддержки. Она не ставит диагнозов и не заменяет психолога или врача. Твои диалоги хранятся в зашифрованном виде, мы их не читаем и не продаём. → <a href="/privacy">Политика конфиденциальности</a></p>
+  <p class="disclaimer" data-l="en">ORA is an AI companion for self-reflection and personal growth. It does not diagnose and does not replace a therapist or doctor. Your conversations are stored encrypted; we don&#x27;t read or sell them. → <a href="/privacy?lang=en#en">Privacy policy</a></p>
+</div></section>
+
+<footer><div class="container">
+  <span>© 2026 ORA ARTHA</span>
+  <span>
+    <a data-l="ru" href="/privacy">Политика конфиденциальности</a><a data-l="en" href="/privacy?lang=en#en">Privacy policy</a>
+    &nbsp;·&nbsp;
+    <a data-l="ru" href="/terms">Условия использования</a><a data-l="en" href="/terms?lang=en#en">Terms of use</a>
+    &nbsp;·&nbsp; <a href="mailto:hello@ora-app.io">hello@ora-app.io</a>
+  </span>
+</div></footer>
+
+<script>var ORA_CFG={"page": "a", "sb": "https://nguokzrehrfnjagfmgyy.supabase.co/rest/v1", "key": "sb_publishable_f5uR06TS3g0GDhdkthrw3A_nGiSiarw", "appId": "6782858604", "pt": "129070480", "titles": {"ru": "ORA — следующий уровень в работе и бизнесе", "en": "ORA — your next level at work"}, "descs": {"ru": "AI-спутник на русском: помогает сформулировать следующий уровень и каждый день делать к нему один шаг. 7 дней бесплатно.", "en": "An AI companion that helps you define your next level and take one step toward it every day."}, "consent": "I agree that ORA ARTHA may email me about the English version of ORA. I can unsubscribe at any time. See the privacy policy.", "sending": "Sending…"};
+
+(function(){
+  var C=ORA_CFG,q=new URLSearchParams(location.search),H=document.documentElement;
+  function lang(){return H.lang==='en'?'en':'ru'}
+  function clean(v,n){return (v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,n)}
+  // Метка ячейки: ?s=<метка> (например meta-ru-a-es) или utm_source; запоминается на визит.
+  var ct=clean(q.get('s')||q.get('utm_source'),30);
+  try{if(ct)sessionStorage.setItem('ora_ct',ct);else ct=sessionStorage.getItem('ora_ct')||''}catch(e){}
+  var tz='';try{tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').replace(/[^A-Za-z0-9_\/+-]/g,'').slice(0,40)}catch(e){}
+  // Свои заходы не считаются: один раз открыть www.ora-app.io/?me=1 (общий флаг с главной).
+  var me=false;try{var m=q.get('me');if(m==='1')localStorage.setItem('ora_me','1');if(m==='0')localStorage.removeItem('ora_me');me=localStorage.getItem('ora_me')==='1'}catch(e){}
+  var bot=!!navigator.webdriver||/bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|telegrambot|curl|wget|python|node-fetch|vercel/i.test(navigator.userAgent||'');
+  var ua=navigator.userAgent||'';
+  var browser=bot?'bot':/Instagram/i.test(ua)?'instagram':/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)?'facebook':/Barcelona|Threads/i.test(ua)?'threads':
+    /Telegram/i.test(ua)?'telegram':/LinkedInApp/i.test(ua)?'linkedin':/VKClient|vkontakte/i.test(ua)?'vk':/WhatsApp/i.test(ua)?'whatsapp':
+    /SamsungBrowser/i.test(ua)?'samsung':/Edg\//i.test(ua)?'edge':/Firefox|FxiOS/i.test(ua)?'firefox':/Chrome|CriOS/i.test(ua)?'chrome':/Safari/i.test(ua)?'safari':'other';
+  // Событие в public.landing_events (без IP и cookies); каждое — не чаще раза за сессию вкладки на страницу.
+  function track(ev,extra){
+    if(me||bot||document.prerendering)return;
+    var k='ora_'+ev+'_'+C.page;try{if(sessionStorage.getItem(k)==='1')return;sessionStorage.setItem(k,'1')}catch(e){}
+    var ref='';try{ref=new URL(document.referrer).hostname.replace(/^www\./,'').slice(0,40)}catch(e){}
+    if(ref===location.hostname.replace(/^www\./,''))ref='';
+    var body={event:ev,page:C.page,ct:ct||null,lang:lang(),device:innerWidth<=720?'mobile':'desktop'};
+    if(ev==='visit'){body.ref=ref||null;body.browser=browser;body.tz=tz||null}
+    try{fetch(C.sb+'/landing_events',{method:'POST',keepalive:true,headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)}).catch(function(){})}catch(e){}
+  }
+  track('visit');
+
+  // Ссылки App Store → ссылка кампании: ct = метка ячейки, а без метки lp-<страница> (установки по портрету видны всегда).
+  var url='https://apps.apple.com/app/apple-store/id'+C.appId+'?pt='+C.pt+'&ct='+encodeURIComponent(ct||('lp-'+C.page))+'&mt=8';
+  document.querySelectorAll('a[data-appstore]').forEach(function(a){a.href=url;a.addEventListener('click',function(){track('appstore_click')})});
+
+  // Язык: переключатель RU/EN без перезагрузки.
+  function applyLang(l){
+    H.lang=l;try{localStorage.setItem('ora_lang',l)}catch(e){}
+    document.title=C.titles[l];var d=document.querySelector('meta[name=description]');if(d)d.content=C.descs[l];
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+    try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+  }
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.dataset.lang)})});
+  applyLang(lang());
+
+  // Waitlist (только EN): email → public.waitlist (RLS: только INSERT), счётчик → landing_events (waitlist_signup, без email).
+  var f=document.getElementById('waitlistForm');if(!f)return;
+  var btn=document.getElementById('waitlistBtn'),ok=document.getElementById('waitlistOk'),err=document.getElementById('waitlistErr');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();err.style.display='none';
+    if(f.elements.company.value){f.style.display='none';ok.style.display='block';return}
+    var email=f.elements.email.value.trim();
+    if(!f.elements.consent.checked||!email)return;
+    var label=btn.textContent;btn.disabled=true;btn.textContent=C.sending;
+    fetch(C.sb+'/waitlist',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({email:email,page:C.page,lang:lang(),ct:ct||null,tz:tz||null,consent:true,consent_text:C.consent})})
+    .then(function(r){
+      if(r.status===201){track('waitlist_signup');return true}
+      if(r.status===409)return true; // этот email уже в списке — для человека это успех, второй раз не считаем
+      throw new Error('status '+r.status);
+    })
+    .then(function(){f.style.display='none';ok.style.display='block';ok.focus&&ok.focus()})
+    .catch(function(){btn.disabled=false;btn.textContent=label;err.style.display='block'});
+  });
+  document.querySelectorAll('a[href="#waitlist"]').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){var i=document.getElementById('waitlistEmail');if(i)i.focus({preventScroll:true})},450)})});
+})();
+</script>
+</body>
+</html>
