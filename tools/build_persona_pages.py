@@ -69,7 +69,8 @@ CSS = r"""
 --font:'Inter','SF Pro Display','Segoe UI',system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="ru"]{display:none!important}
+/* версия по data-ol, а не по lang: автоперевод браузера меняет lang и иначе переключал бы страницу на другой текст */
+html:not([data-ol="en"]) [data-l="en"],html[data-ol="en"] [data-l="ru"]{display:none!important}
 html.lang-pending body{visibility:hidden}
 body{font-family:var(--font);background:var(--bg-canvas);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px}
 a{color:var(--gold-300)}
@@ -142,7 +143,7 @@ HEAD_LANG_JS = r"""(function(){var l=null;try{var p=new URLSearchParams(location
 if(!l){try{l=localStorage.getItem('ora_lang')}catch(e){}}
 if(l!=='en'&&l!=='ru'){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
 l=ls.some(function(x){return /^(ru|uk|be|kk)\b/i.test(x)})?'ru':'en'}}catch(e){l='ru'}
-window.ORA_LANG=l;document.documentElement.lang=l;})();"""
+window.ORA_LANG=l;document.documentElement.lang=l;document.documentElement.setAttribute('data-ol',l);})();"""
 
 APPLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.79 1.01.08 2.05-.52 2.68-1.27z"/></svg>'
 
@@ -158,7 +159,7 @@ def page_js(page):
     return "var ORA_CFG=" + json.dumps(cfg, ensure_ascii=False) + ";\n" + r"""
 (function(){
   var C=ORA_CFG,q=new URLSearchParams(location.search),H=document.documentElement;
-  function lang(){return H.lang==='en'?'en':'ru'}
+  function lang(){return H.getAttribute('data-ol')==='en'?'en':'ru'}
   function clean(v,n){return (v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,n)}
   // Метка ячейки: ?s=<метка> (например meta-ru-a-es) или utm_source; запоминается на визит.
   var ct=clean(q.get('s')||q.get('utm_source'),30);
@@ -189,7 +190,7 @@ def page_js(page):
 
   // Язык: переключатель RU/EN без перезагрузки.
   function applyLang(l){
-    H.lang=l;try{localStorage.setItem('ora_lang',l)}catch(e){}
+    H.lang=l;H.setAttribute('data-ol',l);try{localStorage.setItem('ora_lang',l)}catch(e){}
     document.title=C.titles[l];var d=document.querySelector('meta[name=description]');if(d)d.content=C.descs[l];
     document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
     try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
@@ -278,7 +279,7 @@ def build(page):
 </div></section>"""
 
     return f"""<!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-ol="ru">
 <head>
 <meta charset="UTF-8" />
 <!-- СГЕНЕРИРОВАНО tools/build_persona_pages.py из tools/persona_content.py — правьте там, не здесь. -->
