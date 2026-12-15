@@ -256,3 +256,37 @@ APK-беты на лендинге больше нет (коммит `4b8e0f0`),
 - `terms.html` (RU + EN, переключатель `?lang=en#en`), стиль и скрипт кнопки «назад» — как у `privacy.html`. Текст-источник — `Terms_of_Use.md` в репозитории ORA-docs; правки вносить парно в md и в html.
 - Ссылка «Условия использования» в футере `index.html` (`data-i18n="footer_terms"`, EN-ссылка — `terms_href`), адрес добавлен в `sitemap.xml`. `cleanUrls: true` отдаёт `terms.html` по `/terms` без отдельного rewrite.
 - Адрес `https://www.ora-app.io/terms` указан в Play Console как ссылка на условия использования приложения (требования Google: https, без входа и геоограничений, не PDF).
+
+## Лендинги persona test /a, /b, /c (2026-12-15, ORA-docs #6)
+
+Три страницы для теста портретов (план — https://claude.ai/artifact/CXWxapgFm62koLyAEP2gGs, тексты — https://claude.ai/artifact/6tpBM2xFdSZs2M6dp4QyUy): `/a` — работа, `/b` — отношения, `/c` — после переезда.
+
+- **Файлы:** `a.html`, `b.html`, `c.html` генерируются скриптом `tools/build_persona_pages.py` из `tools/persona_content.py`. Руками html не править: поменять текст в `persona_content.py` → `python3 tools/build_persona_pages.py` → закоммитить и `.py`, и `.html`. Иконка — `ora-icon.png` (128 px, 5 КБ), словесный знак — `tools/ora_artha_wordmark.svgsym`. Страница весит ~35 КБ (главная — 7 МБ), это важно для рекламы.
+- **Язык:** RU и EN в одной странице, лишний прячет CSS по `html[lang]`. Порядок выбора как на главной: `?lang=` → выбор посетителя → язык браузера. **В рекламных ссылках язык указывать всегда**, иначе русскоязычный с испанским телефоном увидит EN-версию.
+- **RU-версия:** кнопки ведут в App Store. **EN-версия:** App Store нет, кнопки «Get early access» прокручивают к форме waitlist.
+- **Ссылки для рекламы:** `https://www.ora-app.io/<a|b|c>?lang=<ru|en>&s=<метка>`, метка ячейки — `meta-<язык>-<портрет>-<страна>`, например:
+  - Этап 1: `https://www.ora-app.io/a?lang=ru&s=meta-ru-a-es` (так же `b`, `c`)
+  - Этап 2: `https://www.ora-app.io/b?lang=en&s=meta-en-b-pt`
+- **App Store:** ссылка кампании с `ct=<метка>`; без метки — `ct=lp-a` / `lp-b` / `lp-c`, так что установки по портрету видны всегда (App Store Connect → Аналитика → Источники → Кампании).
+- **События** (`public.landing_events`, колонка `page` = `a|b|c`, без IP и cookies, каждое не чаще раза за сессию вкладки на страницу, свои заходы через `?me=1` и боты не пишутся):
+  - `visit` — визит (метка, реферер, браузер, часовой пояс);
+  - `appstore_click` — нажатие на App Store (RU);
+  - `waitlist_signup` — успешная запись в waitlist (EN), без email.
+- **Waitlist:** email → `public.waitlist` (RLS: anon может только вставить строку, читать — только service role). Хранится страница, метка, язык, часовой пояс и точный текст согласия (`consent_text`). Чекбокс обязательный, по умолчанию не отмечен. Повторный email отвечает 409 — для человека это успех, событие второй раз не пишется. Уведомлений на почту нет: новых смотреть запросом ниже (для задачи #35 — приглашать на интервью по мере записи).
+- **Политика конфиденциальности:** раздел 4.4 (`/privacy#waitlist`, `/privacy?lang=en#waitlist-en`), основание — согласие; срок хранения — в разделе 7. Источник текста — `Privacy_Policy.md` в ORA-docs, правки парные.
+- **Индексация:** у страниц `noindex` (временные тестовые, почти одинаковые), в `sitemap.xml` их нет.
+- **Миграция БД:** `supabase/2026-12-15_persona_pages_waitlist.sql` (применена к проду 2026-12-15; если пересоздавать — до выкладки страниц, иначе события с `page` и форма будут отклоняться базой).
+
+Запросы:
+```sql
+-- воронка по странице и метке
+select page, coalesce(ct,'(без метки)') ct,
+  count(*) filter (where event='visit') visits,
+  count(*) filter (where event='appstore_click') appstore,
+  count(*) filter (where event='waitlist_signup') waitlist
+from landing_events where page is not null group by 1,2 order by 1,2;
+-- новые в waitlist
+select created_at, email, page, ct from waitlist where unsubscribed_at is null order by created_at desc;
+```
+
+Проверка после выкладки: открыть `/a?lang=ru&s=test-a`, `/b?lang=en&s=test-b`, `/c?lang=en` с телефона (не с `?me=1`), нажать App Store на RU, записаться тестовым email на EN; в `landing_events` и `waitlist` появились строки; тестовые удалить.
