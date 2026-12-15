@@ -1,5 +1,5 @@
 -- Persona test (ORA-docs #6): лендинги /a, /b, /c.
--- Применяется к прод-проекту Supabase nguokzrehrfnjagfmgyy (Supabase MCP apply_migration, имя persona_pages_waitlist).
+-- Применяется к прод-проекту Supabase nguokzrehrfnjagfmgyy (Supabase MCP apply_migration, имена persona_pages_waitlist + persona_pages_landing_events_page_grant). Применено 2026-12-15.
 -- Только добавления: колонка page и два новых типа событий в landing_events, новая таблица waitlist.
 
 alter table public.landing_events
@@ -9,6 +9,10 @@ alter table public.landing_events
 alter table public.landing_events drop constraint if exists landing_events_event_check;
 alter table public.landing_events add constraint landing_events_event_check
   check (event = any (array['gplay_click','visit','appstore_click','waitlist_signup']));
+
+-- anon пишет в landing_events только в перечисленные колонки: без этого гранта любое событие с page отклоняется.
+-- (применено отдельной миграцией persona_pages_landing_events_page_grant)
+grant insert (page) on public.landing_events to anon;
 
 create table if not exists public.waitlist (
   id bigint generated always as identity primary key,
